@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Meu leitor de PDF</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+</head>
+<body>
+    <h1>Meu leitor de PDF</h1>
+    <button onclick="toggleDarkMode()"> DARK MODE </button>
+    <button onclick="toggleYellowMode()"> YELLOW MODE </button>
+    <br><br>
+    <input type="file" id="pdfFile" accept="application/pdf">
+    <div class="box" id="pdfViewer"></div>
+
+
+   
+    
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function toggleYellowMode() {
+            document.body.classList.toggle('yellow-mode');
+        }
+
+        
+        const viewer = document.getElementById("pdfViewer");
+
+        document.getElementById("pdfFile").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                viewer.innerHTML = ""; // limpa páginas anteriores
+
+                const typedarray = new Uint8Array(this.result);
+
+                pdfjsLib.getDocument(typedarray).promise.then(async (pdf) => {
+                    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+
+                        const page = await pdf.getPage(pageNum);
+                        const viewport = page.getViewport({ scale: 1.1 });
+
+                        const canvas = document.createElement("canvas");
+                        const context = canvas.getContext("2d");
+
+                        canvas.height = viewport.height;
+                        canvas.width = viewport.width;
+                        canvas.style.marginBottom = "20px";
+
+                        viewer.appendChild(canvas);
+
+                        await page.render({
+                            canvasContext: context,
+                            viewport: viewport
+                        }).promise;
+                    }
+                });
+            };
+
+            reader.readAsArrayBuffer(file);
+        });
+    </script>
+
+
+</body>
+</html>

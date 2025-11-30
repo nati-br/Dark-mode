@@ -1,0 +1,58 @@
+body{
+    background-color: whitesmoke;
+    color: coral;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+h1{
+    font-weight: bold
+}
+button{
+    border-radius: 10px;
+    background-color: coral;
+}
+
+.box{
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto; 
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+
+#pdfViewer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   
+}
+
+
+#pdfViewer canvas {
+    margin: 20px 0;
+    max-width: 100%;
+    height: auto;
+}
+
+
+.dark-mode{
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+.dark-mode .box{
+    background: #222;
+    color: #fff;
+}
+
+.yellow-mode{
+    background-color: #FFE083 !important;
+    color: #333 !important;
+}
+
+.yellow-mode .box{
+    background: #fff5c7;
+}
